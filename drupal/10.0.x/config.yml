@@ -26,4 +26,4 @@ services:
         - drush updatedb -y
         - drush cache:rebuild
   mysql:
-    image: tugboatqa/mariadb:10
+    image: tugboatqa/mariadb:11.4
