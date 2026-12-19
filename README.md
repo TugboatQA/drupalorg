@@ -7,7 +7,7 @@ different versions of Drupal core at Drupal.org.
 
 When a merge request is created against Drupal core, Drupal.org looks at either a matching branch at https://github.com/TugboatQA/drupalorg/tree/master/drupal or otherwise picks the [default configuration](https://github.com/TugboatQA/drupalorg/tree/master/drupal).
 
-Each configuration file defines the set of commands to build the environment. Have a look at the default configuration file (used by Drupal 9 and some branches of Drupal 8) at https://github.com/TugboatQA/drupalorg/blob/master/drupal/default/config.yml.
+Each configuration file defines the set of commands to build the environment. Have a look at the default configuration file (used by every core branch without its own directory) at https://github.com/TugboatQA/drupalorg/blob/master/drupal/default/config.yml.
 
 ## Contributing
 

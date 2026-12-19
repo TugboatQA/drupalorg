@@ -13,7 +13,14 @@ services:
       update:
         - composer self-update
         - composer install --optimize-autoloader
-        - COMPOSER_ROOT_VERSION="${TUGBOAT_GITLAB_TARGET:-$TUGBOAT_PREVIEW}-dev" composer require drush/drush
+        - &require_drush |
+          REF="${TUGBOAT_GITLAB_TARGET:-$TUGBOAT_PREVIEW}"
+          case "$REF" in
+            *.x|[0-9]*) COMPOSER_ROOT_VERSION="${REF}-dev" ;; # 11.x -> 11.x-dev
+            *)          COMPOSER_ROOT_VERSION="dev-${REF}" ;; # main -> dev-main
+          esac
+          export COMPOSER_ROOT_VERSION
+          composer require drush/drush
         - mkdir -p "${DOCROOT}/sites/default/files"
         - chgrp -R www-data "${DOCROOT}/sites/default/files"
         - find "${DOCROOT}/sites/default/files" -type d -exec chmod 2775 {} \;
@@ -22,7 +29,7 @@ services:
       build:
         - composer self-update
         - composer install --optimize-autoloader
-        - COMPOSER_ROOT_VERSION="${TUGBOAT_GITLAB_TARGET:-$TUGBOAT_PREVIEW}-dev" composer require drush/drush
+        - *require_drush
         - drush updatedb -y
         - drush cache:rebuild
   mysql:
